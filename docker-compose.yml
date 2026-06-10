@@ -2,15 +2,15 @@ services:
   postgres:
     image: postgres:16
     environment:
-      POSTGRES_DB: crawler
-      POSTGRES_USER: crawler
-      POSTGRES_PASSWORD: crawler
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks: [crawler-net]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U crawler"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -21,9 +21,9 @@ services:
       postgres:
         condition: service_healthy
     volumes:
-      - ./feeds.yaml:/app/feeds.yaml
+      - ./feeds.yaml:/app/feeds.yaml:ro
     environment:
-      DATABASE_URL: postgresql://crawler:crawler@postgres:5432/crawler
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
     networks: [crawler-net]
     restart: unless-stopped
 
@@ -33,7 +33,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://crawler:crawler@postgres:5432/crawler
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
     networks: [crawler-net]
     restart: unless-stopped
 
