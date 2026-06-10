@@ -30,7 +30,6 @@ def test_get_due_feeds_returns_rows(mock_connect):
     result = db.get_due_feeds()
 
     assert result == [(1, "https://example.com/rss", "Example", 900)]
-    mock_conn.commit.assert_called_once()
 
 
 @patch.dict("os.environ", {"DATABASE_URL": "mock://db"})

@@ -5,16 +5,20 @@ import psycopg2
 
 
 @contextmanager
-def _get_cursor():
+def _get_cursor(commit=True):
     conn = psycopg2.connect(os.environ["DATABASE_URL"])
+    cur = None
     try:
         cur = conn.cursor()
         yield cur
-        conn.commit()
+        if commit:
+            conn.commit()
     except Exception:
         conn.rollback()
         raise
     finally:
+        if cur is not None:
+            cur.close()
         conn.close()
 
 
@@ -35,7 +39,7 @@ def upsert_feed(url, name, interval_secs):
 
 
 def get_due_feeds():
-    with _get_cursor() as cur:
+    with _get_cursor(commit=False) as cur:
         cur.execute(
             """
             SELECT id, url, name, interval_secs FROM feeds
