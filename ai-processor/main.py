@@ -36,11 +36,14 @@ def run_process_cycle(config):
                         "curiosity_score": result["curiosity_score"],
                         "total_score": total_score,
                     }
-                    vault_file_path = write_vault_file(
-                        vault_base, date_str, title or url, url,
-                        result["tags"], scores, routing,
-                        result["summary"], result["key_insights"],
-                    )
+                    try:
+                        vault_file_path = write_vault_file(
+                            vault_base, date_str, title or url, url,
+                            result["tags"], scores, routing,
+                            result["summary"], result["key_insights"],
+                        )
+                    except OSError as e:
+                        print(f"[{item_id}] vault write failed: {e}, continuing without file")
                 else:
                     print(f"[{item_id}] vault path not found, skipping file write: {vault_base}")
 
