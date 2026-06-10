@@ -37,6 +37,23 @@ services:
     networks: [crawler-net]
     restart: unless-stopped
 
+  ai-processor:
+    build: ./ai-processor
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./ai-processor/scoring.yaml:/app/scoring.yaml:ro
+      - ${THINKING_VAULT_PATH}:${THINKING_VAULT_PATH}
+      - ${PROJECTS_PATH}:${PROJECTS_PATH}
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      THINKING_VAULT_PATH: ${THINKING_VAULT_PATH}
+      PROJECTS_PATH: ${PROJECTS_PATH}
+    networks: [crawler-net]
+    restart: unless-stopped
+
 networks:
   crawler-net:
 
