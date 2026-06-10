@@ -7,7 +7,7 @@ def slugify(title):
     slug = re.sub(r"[^\w\s-]", "", slug)
     slug = re.sub(r"[\s_]+", "-", slug)
     slug = re.sub(r"-+", "-", slug)
-    return slug.strip("-")[:80]
+    return slug[:80].strip("-")
 
 
 def write_vault_file(vault_path, date_str, title, url, tags, scores, routing, summary, key_insights):
@@ -16,8 +16,9 @@ def write_vault_file(vault_path, date_str, title, url, tags, scores, routing, su
     filepath = os.path.join(vault_path, filename)
     tags_str = "[" + ", ".join(tags) + "]"
     insights_str = "\n".join(f"- {i}" for i in key_insights)
+    safe_title = title.replace('"', '\\"')
     content = f"""---
-title: "{title}"
+title: "{safe_title}"
 date: {date_str}
 source: {url}
 tags: {tags_str}

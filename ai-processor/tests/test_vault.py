@@ -69,3 +69,20 @@ def test_write_vault_file_filename_uses_date_and_slug(tmp_path):
         [], scores, "thinking_vault", "Summary.", ["Insight"],
     )
     assert os.path.basename(path) == "2026-06-11-my-great-post.md"
+
+
+def test_slugify_no_trailing_hyphen_after_truncation():
+    # 4-char words with spaces — boundary falls on hyphen after truncation without the fix
+    title = "word " * 16  # 80 chars exactly when hyphenated
+    result = slugify(title)
+    assert not result.endswith("-")
+
+
+def test_write_vault_file_escapes_double_quotes_in_title(tmp_path):
+    scores = {"career_score": 4, "life_fit_score": 3, "curiosity_score": 4, "total_score": 11}
+    path = write_vault_file(
+        str(tmp_path), "2026-06-11", 'He Said "Hello"', "https://example.com",
+        [], scores, "thinking_vault", "Summary.", ["Insight"],
+    )
+    content = open(path).read()
+    assert 'title: "He Said \\"Hello\\""' in content
