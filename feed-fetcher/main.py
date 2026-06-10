@@ -1,5 +1,3 @@
-import time
-
 from apscheduler.schedulers.blocking import BlockingScheduler
 
 from config import load_feeds
