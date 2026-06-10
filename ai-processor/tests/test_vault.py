@@ -86,3 +86,14 @@ def test_write_vault_file_escapes_double_quotes_in_title(tmp_path):
     )
     content = open(path).read()
     assert 'title: "He Said \\"Hello\\""' in content
+
+
+def test_write_vault_file_quotes_tags_with_colons(tmp_path):
+    scores = {"career_score": 4, "life_fit_score": 3, "curiosity_score": 4, "total_score": 11}
+    path = write_vault_file(
+        str(tmp_path), "2026-06-11", "Article", "https://example.com",
+        ["devops", "CI/CD: pipelines"], scores, "thinking_vault",
+        "Summary.", ["Insight"],
+    )
+    content = open(path).read()
+    assert '"CI/CD: pipelines"' in content

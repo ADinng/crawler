@@ -14,7 +14,7 @@ def write_vault_file(vault_path, date_str, title, url, tags, scores, routing, su
     slug = slugify(title)
     filename = f"{date_str}-{slug}.md"
     filepath = os.path.join(vault_path, filename)
-    tags_str = "[" + ", ".join(tags) + "]"
+    tags_str = "[" + ", ".join(f'"{t}"' for t in tags) + "]"
     insights_str = "\n".join(f"- {i}" for i in key_insights)
     safe_title = title.replace('"', '\\"')
     content = f"""---

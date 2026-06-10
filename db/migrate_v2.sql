@@ -23,3 +23,4 @@ CREATE TABLE IF NOT EXISTS processed_items (
 
 CREATE INDEX IF NOT EXISTS idx_processed_items_routing ON processed_items(routing);
 CREATE INDEX IF NOT EXISTS idx_processed_items_inbox_item ON processed_items(inbox_item_id);
+ALTER TABLE processed_items ADD CONSTRAINT processed_items_inbox_item_id_unique UNIQUE (inbox_item_id);
