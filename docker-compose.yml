@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: crawler
+      POSTGRES_USER: crawler
+      POSTGRES_PASSWORD: crawler
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks: [crawler-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crawler"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  feed-fetcher:
+    build: ./feed-fetcher
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./feeds.yaml:/app/feeds.yaml
+    environment:
+      DATABASE_URL: postgresql://crawler:crawler@postgres:5432/crawler
+    networks: [crawler-net]
+    restart: unless-stopped
+
+  article-scraper:
+    build: ./article-scraper
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://crawler:crawler@postgres:5432/crawler
+    networks: [crawler-net]
+    restart: unless-stopped
+
+networks:
+  crawler-net:
+
+volumes:
+  pgdata:

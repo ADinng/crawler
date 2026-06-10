@@ -1,0 +1,5 @@
+feedparser==6.0.11
+apscheduler==3.10.4
+psycopg2-binary==2.9.9
+PyYAML==6.0.2
+pytest==8.2.2

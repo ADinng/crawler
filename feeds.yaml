@@ -1,0 +1,7 @@
+feeds:
+  - url: https://feeds.feedburner.com/ThePragmaticEngineer
+    name: The Pragmatic Engineer
+    interval_secs: 900
+  - url: https://martinfowler.com/feed.atom
+    name: Martin Fowler
+    interval_secs: 3600
