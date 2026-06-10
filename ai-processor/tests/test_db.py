@@ -64,6 +64,8 @@ def test_write_processed_item_inserts_row(mock_connect):
     assert args[0] == 1               # inbox_item_id
     assert args[4] == 4               # career_score
     assert args[7] == "thinking_vault"  # routing
+    assert args[2] == '["insight1"]'  # key_insights JSON-serialized
+    assert args[3] == '["devops"]'    # tags JSON-serialized
     mock_conn.commit.assert_called_once()
 
 
