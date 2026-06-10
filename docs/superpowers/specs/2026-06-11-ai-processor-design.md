@@ -238,7 +238,22 @@ ALTER TABLE inbox_items ADD CONSTRAINT inbox_items_status_check
     CHECK (status IN ('pending', 'scraped', 'failed', 'ai_processed'));
 
 -- Add processed_items table
-CREATE TABLE IF NOT EXISTS processed_items ( ... );
+CREATE TABLE IF NOT EXISTS processed_items (
+    id                SERIAL PRIMARY KEY,
+    inbox_item_id     INT NOT NULL REFERENCES inbox_items(id) ON DELETE CASCADE,
+    summary           TEXT NOT NULL,
+    key_insights      JSONB,
+    tags              JSONB,
+    career_score      INT CHECK (career_score BETWEEN 1 AND 5),
+    life_fit_score    INT CHECK (life_fit_score BETWEEN 1 AND 5),
+    curiosity_score   INT CHECK (curiosity_score BETWEEN 1 AND 5),
+    total_score       INT GENERATED ALWAYS AS (career_score + life_fit_score + curiosity_score) STORED,
+    routing           TEXT CHECK (routing IN ('thinking_vault', 'projects', 'medium', 'ignore')),
+    vault_file_path   TEXT,
+    llm_model         TEXT,
+    llm_reasoning     TEXT,
+    processed_at      TIMESTAMPTZ DEFAULT NOW()
+);
 CREATE INDEX IF NOT EXISTS idx_processed_items_routing ON processed_items(routing);
 CREATE INDEX IF NOT EXISTS idx_processed_items_inbox_item ON processed_items(inbox_item_id);
 ```
