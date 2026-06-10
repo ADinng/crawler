@@ -1,3 +1,4 @@
+import pytest
 from datetime import datetime, timezone
 from unittest.mock import patch, MagicMock
 
@@ -99,3 +100,14 @@ def test_run_fetch_cycle_continues_on_error(mock_due, mock_fetch):
     run_fetch_cycle()  # should not raise
 
     assert mock_fetch.call_count == 2
+
+
+@patch("fetcher.update_feed_last_fetched")
+@patch("fetcher.feedparser.parse")
+def test_fetch_feed_raises_on_bozo_feed(mock_parse, mock_update):
+    mock_parse.return_value = MagicMock(entries=[], bozo=True, bozo_exception=Exception("bad xml"))
+
+    with pytest.raises(ValueError, match="Feed parse error"):
+        fetch_feed(feed_id=1, url="https://example.com/bad-rss")
+
+    mock_update.assert_not_called()

@@ -18,6 +18,8 @@ def parse_entry_published(entry):
 
 def fetch_feed(feed_id, url):
     parsed = feedparser.parse(url)
+    if parsed.get("bozo") and not parsed.entries:
+        raise ValueError(f"Feed parse error: {parsed.get('bozo_exception')}")
     count = 0
     for entry in parsed.entries:
         guid = parse_entry_guid(entry)

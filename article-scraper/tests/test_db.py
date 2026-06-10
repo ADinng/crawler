@@ -15,6 +15,7 @@ def test_get_pending_items_returns_rows(mock_connect):
     result = db.get_pending_items(batch_size=10)
 
     assert result == [(1, "https://example.com/1"), (2, "https://example.com/2")]
+    mock_conn.commit.assert_called_once()
 
 
 @patch.dict("os.environ", {"DATABASE_URL": "mock://db"})

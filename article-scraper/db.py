@@ -26,13 +26,14 @@ def _get_cursor(commit=True):
 
 
 def get_pending_items(batch_size=10):
-    with _get_cursor(commit=False) as cur:
+    with _get_cursor(commit=True) as cur:
         cur.execute(
             """
             SELECT id, url FROM inbox_items
             WHERE status = 'pending' AND scrape_attempts < 3
             ORDER BY created_at
             LIMIT %s
+            FOR UPDATE SKIP LOCKED
             """,
             (batch_size,),
         )

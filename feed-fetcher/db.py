@@ -6,20 +6,23 @@ import psycopg2
 
 @contextmanager
 def _get_cursor(commit=True):
-    conn = psycopg2.connect(os.environ["DATABASE_URL"])
+    conn = None
     cur = None
     try:
+        conn = psycopg2.connect(os.environ["DATABASE_URL"])
         cur = conn.cursor()
         yield cur
         if commit:
             conn.commit()
     except Exception:
-        conn.rollback()
+        if conn is not None:
+            conn.rollback()
         raise
     finally:
         if cur is not None:
             cur.close()
-        conn.close()
+        if conn is not None:
+            conn.close()
 
 
 def upsert_feed(url, name, interval_secs):
