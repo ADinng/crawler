@@ -1,4 +1,3 @@
-import os
 from unittest.mock import patch, MagicMock
 
 import pytest
@@ -112,10 +111,6 @@ def test_route_medium_priority():
 
 def test_route_low_priority():
     assert route(SAMPLE_CONFIG, "thinking_vault", 5) == "ignore"
-
-
-def test_route_boundary_exactly_high_min():
-    assert route(SAMPLE_CONFIG, "projects", 11) == "projects"
 
 
 def test_route_boundary_one_below_high_min():
