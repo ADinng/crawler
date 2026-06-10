@@ -23,6 +23,9 @@ def test_scrape_url_returns_content(mock_get, mock_extract):
         follow_redirects=True,
         headers={"User-Agent": "Mozilla/5.0 (compatible; crawler/1.0)"},
     )
+    mock_extract.assert_called_once_with(
+        mock_resp.text, include_comments=False, include_tables=False
+    )
     assert result == "Article content"
 
 
