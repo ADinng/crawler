@@ -1,0 +1,12 @@
+# Placeholder — full config written by Task 3
+scoring:
+  thresholds:
+    high_min: 11
+    medium_min: 7
+  dimensions:
+    career_path:
+      description: "Relevance to DevOps, MLOps, SRE, or AI infrastructure engineering"
+    life_fit:
+      description: "Relevance to remote work / freedom / mobility"
+    curiosity:
+      description: "Triggers deep thinking or novel ideas"
